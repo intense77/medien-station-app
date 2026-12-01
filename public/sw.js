@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medien-station-v7.9.8-v341';
+const CACHE_NAME = 'medien-station-v7.9.8-v342';
 const CORE_ASSETS = [
     './',
     './index.html',
