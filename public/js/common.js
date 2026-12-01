@@ -2088,7 +2088,12 @@
     };
 
     // Lesen aus IndexedDB + Backups + Auto-Migration
-    window.getMeisterwerke = async function(callback) {
+    window.getMeisterwerke = async function(callback, options) {
+        const opts = (options && typeof options === 'object') ? options : {};
+        if (!opts.skipCleanup && typeof window.checkDailyGalleryCleanup === 'function') {
+            try { await window.checkDailyGalleryCleanup(); } catch(e) {}
+        }
+
         let items = [];
         let itemMap = new Map();
 
@@ -2743,57 +2748,72 @@
         return window.getStorageResetMode();
     };
 
-    window.checkDailyGalleryCleanup = async function() {
-        try {
-            const storageStatus = window.getStorageResetMode();
-            
-            if (storageStatus.mode === 'project_7d' || storageStatus.mode === 'never') {
-                return;
-            }
+    let activeCleanupPromise = null;
 
-            // Lokales Datum (YYYY-MM-DD) im aktuellen Zeitzonen-Kontext bestimmen
-            const now = new Date();
-            const today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
-            const lastDate = localStorage.getItem(DATE_KEY);
+    window.checkDailyGalleryCleanup = function() {
+        if (activeCleanupPromise) return activeCleanupPromise;
 
-            // Wenn noch kein Datum gesetzt war: Heute als Start setzen ohne Löschung!
-            if (!lastDate) {
-                localStorage.setItem(DATE_KEY, today);
-                return;
-            }
+        const p = (async () => {
+            try {
+                const storageStatus = window.getStorageResetMode();
+                
+                if (storageStatus.mode === 'project_7d' || storageStatus.mode === 'never') {
+                    return { mode: storageStatus.mode, removed: 0 };
+                }
 
-            if (lastDate !== today) {
-                // Strenger DSGVO-Tages-Reset: Alle Werke von vorherigen Tagen (< heute 00:00:00 lokal) vollständig löschen
+                // Lokales Datum (YYYY-MM-DD) im aktuellen Zeitzonen-Kontext bestimmen
+                const now = new Date();
+                const today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+                const lastDate = localStorage.getItem(DATE_KEY);
                 const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0).getTime();
-                const allItems = await window.getMeisterwerke();
+
+                // Strenger DSGVO-Tages-Reset: Immer prüfen, ob Werke vor heute 00:00:00 (lokal) existieren
+                // (greift damit auch bei direktem Umschalten von 'never'/'project_7d' auf 'daily' und verhindert Race Conditions)
+                const allItems = await window.getMeisterwerke(null, { skipCleanup: true });
                 const itemsToKeep = allItems.filter(it => (it && typeof it.timestamp === 'number' && it.timestamp >= startOfToday));
+                const removedCount = allItems.length - itemsToKeep.length;
 
-                try {
-                    const db = await getDB();
-                    const tx = db.transaction(STORE_NAME, 'readwrite');
-                    const store = tx.objectStore(STORE_NAME);
-                    store.clear();
-                    itemsToKeep.forEach(it => { if (it && it.id) store.put(it); });
-                    await new Promise((res) => { tx.oncomplete = res; tx.onerror = res; });
-                    await clearLegacyDatabases();
-                } catch(dbErr) {}
+                if (removedCount > 0 || lastDate !== today) {
+                    if (removedCount > 0) {
+                        try {
+                            const db = await getDB();
+                            const tx = db.transaction(STORE_NAME, 'readwrite');
+                            const store = tx.objectStore(STORE_NAME);
+                            store.clear();
+                            itemsToKeep.forEach(it => { if (it && it.id) store.put(it); });
+                            await new Promise((res) => { tx.oncomplete = res; tx.onerror = res; });
+                            await clearLegacyDatabases();
+                        } catch(dbErr) {}
 
-                try {
-                    if (itemsToKeep.length === 0) {
-                        localStorage.removeItem(MEISTER_KEY);
-                        sessionStorage.removeItem(MEISTER_KEY);
-                    } else {
-                        localStorage.setItem(MEISTER_KEY, JSON.stringify(itemsToKeep));
-                        sessionStorage.setItem(MEISTER_KEY, JSON.stringify(itemsToKeep));
+                        try {
+                            if (itemsToKeep.length === 0) {
+                                localStorage.removeItem(MEISTER_KEY);
+                                sessionStorage.removeItem(MEISTER_KEY);
+                            } else {
+                                localStorage.setItem(MEISTER_KEY, JSON.stringify(itemsToKeep));
+                                sessionStorage.setItem(MEISTER_KEY, JSON.stringify(itemsToKeep));
+                            }
+                        } catch(lsErr) {}
+
+                        console.log(`[MedienStation] Strenger Tages-Reset durchgeführt. ${removedCount} Werke vom Vortag gelöscht.`);
+                        try { window.dispatchEvent(new Event('meisterwerke-updated')); } catch(evErr) {}
                     }
-                } catch(lsErr) {}
 
-                localStorage.setItem(DATE_KEY, today);
-                console.log(`[MedienStation] Strenger Tages-Reset durchgeführt. ${allItems.length - itemsToKeep.length} Werke vom Vortag gelöscht.`);
+                    localStorage.setItem(DATE_KEY, today);
+                }
+                return { mode: 'daily', removed: removedCount };
+            } catch(e) {
+                console.warn('[MedienStation] Fehler beim täglichen Galerie-Reset:', e);
+                return { mode: 'error', removed: 0 };
             }
-        } catch(e) {
-            console.warn('[MedienStation] Fehler beim täglichen Galerie-Reset:', e);
-        }
+        })();
+
+        activeCleanupPromise = p;
+        p.finally(() => {
+            if (activeCleanupPromise === p) activeCleanupPromise = null;
+        });
+
+        return p;
     };
 
     // --- 14. ZIP-Sammel-Export für alle Meisterwerke (Fotos, Videos, Comics, Audio) ---
@@ -3069,5 +3089,10 @@
             window.checkDailyGalleryCleanup();
         }
     });
+
+    // Periodischer Check (alle 5 Min.) für dauerhaft eingeschaltete Kiosk-Tablets (Mitternachts-Wechsel)
+    setInterval(function() {
+        window.checkDailyGalleryCleanup();
+    }, 5 * 60 * 1000);
 })();
 

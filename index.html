@@ -37,7 +37,7 @@
     <script src="cordova.js"></script>
     <script src="js/audio.js?v=7.9.8-341"></script>
     <script src="js/jszip.min.js?v=7.9.8-341"></script>
-    <script src="js/common.js?v=7.9.8-341"></script>
+    <script src="js/common.js?v=7.9.8-343"></script>
 
     <style>
         /* Globaler Reset */
@@ -1232,12 +1232,16 @@
             }
         }
 
-        function onAdminResetModeChange(mode) {
+        async function onAdminResetModeChange(mode) {
             if (window.triggerHapticFeedback) window.triggerHapticFeedback([40, 40]);
             if (window.playSound) window.playSound('success');
             if (window.setStorageResetMode) {
                 window.setStorageResetMode(mode);
                 syncAdminResetUI();
+                if (mode === 'daily' && typeof window.checkDailyGalleryCleanup === 'function') {
+                    await window.checkDailyGalleryCleanup();
+                    updateAdminGalleryCount();
+                }
                 
                 if (window.showCustomAlert) {
                     if (mode === 'daily') window.showCustomAlert('Strenger Tages-Reset aktiviert & gespeichert.', '🟢');
