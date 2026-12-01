@@ -111,44 +111,42 @@
     </div>
 
     <div id="main-grid" class="grid-cols-2 sm:grid-cols-4 md:grid-cols-12 md:grid-rows-[auto_minmax(0,1fr)_minmax(0,1fr)] gap-2 md:gap-3 max-w-7xl mx-auto h-full w-full pb-8 md:pb-0" style="display: none;">
-        <!-- Mission Header (feste inhaltsbasierte Höhe, unabhängig von Android-Statusleiste) -->
-        <div id="mission-header" class="col-span-2 sm:col-span-4 md:col-span-12 md:row-span-1 bg-slate-800 rounded-3xl p-2.5 sm:p-3 md:p-3.5 flex flex-col md:flex-row items-stretch gap-2.5 sm:gap-3 md:gap-4 shadow-lg border border-slate-700 relative overflow-hidden group min-h-[140px]">
+        <!-- Mission Header (kompakte 2-zeilige Höhe, unabhängig von Android-Statusleiste) -->
+        <div id="mission-header" class="col-span-2 sm:col-span-4 md:col-span-12 md:row-span-1 bg-slate-800 rounded-3xl p-2 sm:p-2.5 md:p-3 flex flex-col md:flex-row items-stretch gap-2 sm:gap-2.5 md:gap-3 shadow-lg border border-slate-700 relative overflow-hidden group">
             <div class="absolute -right-10 -top-10 w-32 h-32 md:w-64 md:h-64 bg-yellow-400 rounded-full blur-3xl opacity-10 group-hover:opacity-20 transition-opacity duration-500 pointer-events-none"></div>
             
-            <!-- Linke Karte: Mission Control Hero (ca. 60% Breite) -->
-            <div class="flex-1 bg-slate-900/60 border border-slate-700/80 rounded-2xl p-3 sm:p-3.5 flex flex-col justify-between relative overflow-hidden">
-                <!-- Obere Zeile: Badge -->
-                <div class="flex items-center justify-between gap-2 z-10">
-                    <span id="mission-badge" onclick="triggerAdmin()" class="text-[10px] sm:text-xs font-black uppercase tracking-widest text-amber-400 flex items-center gap-1.5 cursor-pointer select-none">
+            <!-- Linke Karte: Mission Control Hero -->
+            <div class="flex-1 bg-slate-900/60 border border-slate-700/80 rounded-2xl p-2.5 sm:p-3 flex flex-col justify-between gap-2 relative overflow-hidden min-w-0">
+                <!-- Obere Zeile: Badge + Mission-Text mit voller Breite -->
+                <div class="flex flex-col gap-0.5 z-10 min-w-0">
+                    <span id="mission-badge" onclick="triggerAdmin()" class="text-[10px] sm:text-xs font-black uppercase tracking-widest text-amber-400 flex items-center gap-1.5 cursor-pointer select-none leading-none">
                         🎯 DEINE MISSION
                     </span>
-                </div>
-
-                <!-- Mittlere Zeile: Mission-Text + Lautsprecher auf gleicher Höhe -->
-                <div class="flex items-center gap-2 sm:gap-2.5 my-auto py-1 z-10 w-full">
-                    <span id="mission-text" onclick="triggerAdmin()" class="text-base sm:text-lg md:text-xl lg:text-2xl font-black text-white leading-tight cursor-pointer truncate flex-1 min-w-0 max-w-[200px] xs:max-w-[280px] sm:max-w-[440px] md:max-w-[520px]">
+                    <span id="mission-text" onclick="triggerAdmin()" class="text-base sm:text-lg md:text-xl font-black text-white leading-snug cursor-pointer truncate block w-full">
                         Wähle eine App! 👉
                     </span>
-                    <button onclick="readMission(event)" class="bg-slate-700/90 hover:bg-slate-600 active:scale-95 text-white rounded-full w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center shadow-md border border-slate-500 transition shrink-0 text-base sm:text-lg cursor-pointer" title="Mission vorlesen" aria-label="Mission vorlesen">
-                        🔊
-                    </button>
                 </div>
 
-                <!-- Untere Zeile: Würfeln-Button -->
-                <div class="flex items-center gap-3 z-10">
-                    <button onclick="window.playSound('click'); newMission()" class="bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-black text-xs sm:text-sm py-2 px-4 sm:py-2.5 sm:px-5 rounded-full shadow-md active:translate-y-0.5 transition-all transform hover:scale-105 shrink-0 flex items-center gap-2 whitespace-nowrap border-2 border-yellow-300 cursor-pointer">
-                        <span class="text-base sm:text-lg">🎲</span> <span id="new-mission-btn-text">NEUE MISSION WÜRFELN</span>
+                <!-- Untere Zeile: Würfeln-Button links, Sprachwahl + Vorlesen groß & luftig rechts -->
+                <div class="flex items-center justify-between gap-2 sm:gap-3 z-10 w-full">
+                    <button onclick="window.playSound('click'); newMission()" class="bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-black text-xs sm:text-sm py-2 px-3.5 sm:px-5 rounded-full shadow-md active:translate-y-0.5 transition-all transform hover:scale-105 shrink min-w-0 flex items-center gap-1.5 sm:gap-2 whitespace-nowrap border-2 border-yellow-300 cursor-pointer min-h-[42px]">
+                        <span class="text-base sm:text-lg shrink-0">🎲</span> <span id="new-mission-btn-text" class="truncate">NEUE MISSION WÜRFELN</span>
                     </button>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button onclick="readMission(event)" class="bg-slate-700/90 hover:bg-slate-600 active:scale-95 text-white rounded-full w-11 h-11 flex items-center justify-center shadow-md border-2 border-slate-500 transition shrink-0 text-xl cursor-pointer" title="Mission vorlesen" aria-label="Mission vorlesen">
+                            🔊
+                        </button>
+                    </div>
                 </div>
             </div>
 
-            <!-- Rechte Karte: Station Hub & Portale (erweiterter Raum nach links) -->
-            <div class="md:w-1/2 lg:w-[48%] bg-slate-900/60 border border-slate-700/80 rounded-2xl p-3 sm:p-3.5 flex flex-col justify-between gap-2.5 relative overflow-hidden shrink-0">
-                <!-- Obere Zeile: Logo links/mitte, Fachkraft-Einstellungen rechts -->
-                <div class="flex items-center justify-between gap-2.5 sm:gap-3 w-full z-10">
+            <!-- Rechte Karte: Station Hub & Portale -->
+            <div class="md:w-[46%] lg:w-[44%] bg-slate-900/60 border border-slate-700/80 rounded-2xl p-2.5 sm:p-3 flex flex-col justify-between gap-2 relative overflow-hidden shrink-0">
+                <!-- Obere Zeile: Logo links, Fachkraft-Einstellungen rechts -->
+                <div class="flex items-center justify-between gap-2 sm:gap-2.5 w-full z-10">
                     <!-- Medienzentrale Logo -->
-                    <button onclick="toggleQR()" class="bg-slate-800/90 hover:bg-slate-700 border border-slate-600 hover:border-slate-400 text-white px-3 sm:px-3.5 py-1.5 rounded-full font-bold flex items-center gap-2 sm:gap-2.5 transition-all shadow-sm active:scale-95 cursor-pointer shrink min-w-0" title="AV-Medienzentrale &amp; QR-Code">
-                        <img src="assets/logo.png" alt="AV-Medienzentrale" style="height: 26px; max-height: 28px; width: auto; max-width: 105px; object-fit: contain;" class="shrink-0" onerror="this.style.display='none'">
+                    <button onclick="toggleQR()" class="bg-slate-800/90 hover:bg-slate-700 border border-slate-600 hover:border-slate-400 text-white px-3 py-1.5 rounded-full font-bold flex items-center gap-2 transition-all shadow-sm active:scale-95 cursor-pointer shrink min-w-0 min-h-[42px]" title="AV-Medienzentrale &amp; QR-Code">
+                        <img src="assets/logo.png" alt="AV-Medienzentrale" style="height: 24px; max-height: 26px; width: auto; max-width: 96px; object-fit: contain;" class="shrink-0" onerror="this.style.display='none'">
                         <div class="flex flex-col text-left shrink min-w-0">
                             <span class="text-[8px] sm:text-[9px] text-slate-400 font-bold uppercase tracking-widest leading-none mb-0.5 truncate">AV-Medienzentrale <span class="text-amber-400 font-mono">(v7.9.8)</span></span>
                             <span class="text-xs sm:text-sm font-black text-white leading-none tracking-wide truncate">AV-MEDIENZENTRALE</span>
@@ -156,17 +154,17 @@
                     </button>
 
                     <!-- Fachkraft-Einstellungen -->
-                    <button onclick="openSettings()" class="bg-slate-800/90 hover:bg-slate-700 text-slate-200 hover:text-amber-300 font-black text-xs sm:text-sm py-1.5 px-3 sm:px-4 rounded-full shadow-sm active:translate-y-0.5 transition-all transform hover:scale-105 shrink-0 flex items-center gap-1.5 border border-slate-600 hover:border-amber-400 cursor-pointer whitespace-nowrap" title="Einstellungen (PIN-geschützt)">
-                        <span class="text-sm sm:text-base">⚙️</span> <span id="hub-btn-settings" class="hidden sm:inline">EINSTELLUNGEN</span>
+                    <button onclick="openSettings()" class="bg-slate-800/90 hover:bg-slate-700 text-slate-200 hover:text-amber-300 font-black text-xs sm:text-sm py-1.5 px-3 sm:px-3.5 rounded-full shadow-sm active:translate-y-0.5 transition-all transform hover:scale-105 shrink-0 flex items-center gap-1.5 border border-slate-600 hover:border-amber-400 cursor-pointer whitespace-nowrap min-h-[42px]" title="Einstellungen (PIN-geschützt)">
+                        <span class="text-base">⚙️</span> <span id="hub-btn-settings" class="hidden sm:inline">EINSTELLUNGEN</span>
                     </button>
                 </div>
 
                 <!-- Untere Zeile: Galerie & Info -->
-                <div class="flex items-center gap-2.5 sm:gap-3 w-full z-10">
-                    <button onclick="openApp('apps/galerie.html', 'Galerie')" class="flex-1 bg-purple-600 hover:bg-purple-500 text-white font-black text-xs sm:text-sm py-2 px-3 sm:py-2.5 sm:px-4 rounded-full shadow-md active:translate-y-0.5 transition-all transform hover:scale-105 shrink-0 flex items-center justify-center gap-2 whitespace-nowrap border-2 border-purple-400 cursor-pointer" title="Galerie der Kunstwerke">
+                <div class="flex items-center gap-2 sm:gap-2.5 w-full z-10">
+                    <button onclick="openApp('apps/galerie.html', 'Galerie')" class="flex-1 bg-purple-600 hover:bg-purple-500 text-white font-black text-xs sm:text-sm py-2 px-3 sm:px-4 rounded-full shadow-md active:translate-y-0.5 transition-all transform hover:scale-105 shrink-0 flex items-center justify-center gap-2 whitespace-nowrap border-2 border-purple-400 cursor-pointer min-h-[42px]" title="Galerie der Kunstwerke">
                         <span class="text-base sm:text-lg">🎨</span> <span id="hub-btn-galerie">GALERIE</span>
                     </button>
-                    <button onclick="openApp('apps/info.html', 'Info')" class="flex-1 bg-blue-600 hover:bg-blue-500 text-white font-black text-xs sm:text-sm py-2 px-3 sm:py-2.5 sm:px-4 rounded-full shadow-md active:translate-y-0.5 transition-all transform hover:scale-105 shrink-0 flex items-center justify-center gap-2 whitespace-nowrap border-2 border-blue-400 cursor-pointer" title="Info &amp; Handreichung">
+                    <button onclick="openApp('apps/info.html', 'Info')" class="flex-1 bg-blue-600 hover:bg-blue-500 text-white font-black text-xs sm:text-sm py-2 px-3 sm:px-4 rounded-full shadow-md active:translate-y-0.5 transition-all transform hover:scale-105 shrink-0 flex items-center justify-center gap-2 whitespace-nowrap border-2 border-blue-400 cursor-pointer min-h-[42px]" title="Info &amp; Handreichung">
                         <span class="text-base sm:text-lg">💡</span> <span id="hub-btn-info">INFO</span>
                     </button>
                 </div>

@@ -1077,7 +1077,7 @@
         const langConfig = window.LANGUAGES[lang];
         if (langConfig) {
             document.querySelectorAll('.app-lang-pill').forEach(pill => {
-                pill.innerHTML = `<span class="text-sm sm:text-base">${langConfig.flag}</span><span class="text-[11px] sm:text-xs font-black tracking-tight">${langConfig.label}</span>`;
+                pill.innerHTML = `<span class="text-lg sm:text-xl leading-none">${langConfig.flag}</span><span class="text-xs sm:text-sm font-black tracking-wide">${langConfig.label}</span>`;
                 pill.title = `Sprache: ${langConfig.name} (Tippen zum Wechseln)`;
             });
         }
@@ -1485,7 +1485,7 @@
             const langConfig = (window.LANGUAGES && window.LANGUAGES[currentLang]) || { flag: '🇩🇪', label: 'DE', name: 'Deutsch' };
 
             const wrap = document.createElement('div');
-            wrap.className = 'app-lang-pill-wrap inline-flex items-center shrink-0 mr-1.5 sm:mr-3';
+            wrap.className = 'app-lang-pill-wrap inline-flex items-center shrink-0';
             if (speakBtn.classList.contains('ml-auto')) {
                 speakBtn.classList.remove('ml-auto');
                 wrap.classList.add('ml-auto');
@@ -1493,8 +1493,8 @@
 
             const pill = document.createElement('button');
             pill.type = 'button';
-            pill.className = 'app-lang-pill bg-slate-800/90 hover:bg-slate-700 text-white font-black text-xs sm:text-sm px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full border border-slate-500 shadow-md flex items-center gap-1 sm:gap-1.5 active:scale-95 transition-all cursor-pointer min-h-[36px] sm:min-h-[40px] touch-manipulation';
-            pill.innerHTML = `<span class="text-sm sm:text-base">${langConfig.flag}</span><span class="text-[11px] sm:text-xs font-black tracking-tight">${langConfig.label}</span>`;
+            pill.className = 'app-lang-pill bg-slate-800/90 hover:bg-slate-700 text-white font-black text-xs sm:text-sm px-3.5 sm:px-4 py-2 rounded-full border-2 border-slate-500 shadow-md flex items-center gap-1.5 sm:gap-2 active:scale-95 transition-all cursor-pointer min-h-[42px] sm:min-h-[44px] touch-manipulation whitespace-nowrap';
+            pill.innerHTML = `<span class="text-lg sm:text-xl leading-none">${langConfig.flag}</span><span class="text-xs sm:text-sm font-black tracking-wide">${langConfig.label}</span>`;
             pill.title = `Sprache: ${langConfig.name} (Tippen zum Wechseln)`;
 
             const triggerPicker = (e) => {
