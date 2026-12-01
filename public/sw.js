@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medien-station-v7.9.8-v340';
+const CACHE_NAME = 'medien-station-v7.9.8-v341';
 const CORE_ASSETS = [
     './',
     './index.html',
@@ -177,7 +177,7 @@ self.addEventListener('fetch', (event) => {
     if (isNavigation || isCodeFile) {
         // Network-First für HTML, JS und CSS: Immer den neuesten Stand laden wenn online! Fallback auf Cache (offline)
         event.respondWith(
-            fetch(event.request)
+            fetch(event.request, { cache: 'no-cache' })
                 .then((networkResponse) => {
                     if (networkResponse && networkResponse.ok) {
                         const clone = networkResponse.clone();
