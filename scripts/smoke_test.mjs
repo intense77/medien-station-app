@@ -235,6 +235,7 @@ async function main() {
         ];
         const viewports = [
             { name: 'Tablet-Quer-1024x600', width: 1024, height: 600 },
+            { name: 'Tablet-Quer-Statusbar-1024x540', width: 1024, height: 540 },
             { name: 'iPad-Quer-1024x768', width: 1024, height: 768 },
             { name: 'iPad-Hoch-768x1024', width: 768, height: 1024 }
         ];
@@ -280,6 +281,23 @@ async function main() {
         }
         if (clippedCount === 0) {
             console.log('  ✅ Tablet-Viewport-Check (Quer- & Hochformat): 0 abgeschnittene Buttons');
+        }
+
+        // 5. Header-Stabilitäts-Check: Obere Boxen dürfen sich mit/ohne Android-Statuszeile nicht verformen
+        currentRoute = 'functional:header-stability';
+        await page.setViewportSize({ width: 1024, height: 600 });
+        await page.goto(baseUrl + '/index.html?skip_splash=1', { waitUntil: 'domcontentloaded', timeout: 15000 });
+        await page.waitForTimeout(150);
+        const hFull = await page.locator('#mission-header').evaluate(el => Math.round(el.getBoundingClientRect().height));
+
+        await page.setViewportSize({ width: 1024, height: 540 });
+        await page.waitForTimeout(150);
+        const hStatusBar = await page.locator('#mission-header').evaluate(el => Math.round(el.getBoundingClientRect().height));
+
+        if (Math.abs(hFull - hStatusBar) > 1) {
+            failures.push(`Hub-Header-Höhe instabil bei Statusleiste: 1024x600=${hFull}px vs. 1024x540=${hStatusBar}px`);
+        } else {
+            console.log(`  ✅ Hub-Header-Stabilität OK (mit & ohne Statuszeile konstant ${hFull}px)`);
         }
 
     } finally {
