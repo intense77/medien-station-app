@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medien-station-v7.9.8-v339';
+const CACHE_NAME = 'medien-station-v7.9.8-v340';
 const CORE_ASSETS = [
     './',
     './index.html',
@@ -19,6 +19,7 @@ const CORE_ASSETS = [
     './apps/galerie.html',
     './apps/info.html',
     './docs/kita_einrichtung.html',
+    './docs/fachkraefte_kompakt.html',
     './docs/eltern_aushang.html',
     './docs/app_vorstellung.html',
     './docs/features.html',

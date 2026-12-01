@@ -10,8 +10,8 @@ import shutil
 import re
 
 VERSION = "7.9.8"
-BUILD = "335"
-DATE_STR = "Oktober 2026"
+BUILD = "339"
+DATE_STR = "Dezember 2026"
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 PUBLIC_DOCS_DIR = os.path.join(BASE_DIR, "public", "docs")
 
@@ -1131,7 +1131,21 @@ def generate_hub_html(is_public_docs=False):
                     </div>
                 </div>
 
-                <!-- Card 2: Kita-Einrichtung & Kiosk-Start -->
+                <!-- Card 2: Kompakt-Leitfaden Fachkräfte (NEU - zum Weitergeben) -->
+                <div class="hub-card" style="border-color: #38bdf8;">
+                    <div class="hub-badge blue">Empfohlen zur Weitergabe</div>
+                    <div class="hub-card-icon">📄</div>
+                    <div class="hub-card-title">Kompakt-Leitfaden für Fachkräfte (2 Seiten PDF)</div>
+                    <div class="hub-card-desc">
+                        Das zentrale 2-Seiten-Handout zum Ausdrucken &amp; Weitergeben: Alle 8 Kreativ-Apps im Überblick, 5-Sprachen-Umschaltung, iPad/Android-Einrichtung, Kiosk-Schutz, Kamera- &amp; Mikrofon-Datenschutz und Start-Checkliste.
+                    </div>
+                    <div class="hub-actions">
+                        <a href="fachkraefte_kompakt.html" class="btn-action" style="background: #38bdf8; color: #0f172a;">Öffnen &rarr;</a>
+                        <a href="fachkraefte_kompakt.html" onclick="window.open(this.href).print(); return false;" class="btn-action btn-home">🖨️ PDF</a>
+                    </div>
+                </div>
+
+                <!-- Card 2b: Kita-Einrichtung & Kiosk-Start -->
                 <div class="hub-card" style="border-color: #f59e0b;">
                     <div class="hub-badge amber">Schnellstart: Fachkräfte</div>
                     <div class="hub-card-icon">🚀</div>
@@ -1363,6 +1377,8 @@ def generate_kita_einrichtung_html(is_public_docs=False):
             </div>
             <ul>
                 <li><strong>📷 Foto- &amp; Kamera-Datenschutz:</strong> Nimmt ein Kind ohne elterliche Fotoeinwilligung am Freispiel teil? Ein Klick auf <strong>„🔒 Kamera pausieren“</strong> sperrt sofort alle 5 Kamera-Apps; <em>Musik</em>, <em>Mikro</em> und <em>Pixel Art</em> bleiben voll nutzbar.</li>
+                <li><strong>🎙️ Mikrofon- &amp; Audio-Datenschutz:</strong> Bei strengen Auflagen gegen Stimmaufnahmen sperrt <strong>„🔒 Mikrofon pausieren“</strong> sofort Tonaufnahmen in <em>Mikro Check</em>, <em>Musik Labor</em> und der Stop-Motion-Vertonung.</li>
+                <li><strong>🌍 Mehrsprachigkeit (5 Sprachen):</strong> Über die Flagge neben dem Vorlesen-Button (<code>🔊</code>) lässt sich die gesamte Station live zwischen <strong>Deutsch, Englisch, Ukrainisch, Türkisch und Arabisch</strong> umschalten (inkl. Vorlese-Stimme).</li>
                 <li><strong>🔊 Lautstärke &amp; Mittagsruhe:</strong> Wählen Sie zwischen <em>Normal (100 %)</em>, <em>Flüstern (35 %)</em> und <em>Stumm (0 %)</em> – gilt für Klicks, Sprachausgabe, Musik Labor, Mikro Check und Galerie.</li>
                 <li><strong>🛡️ Tages-Reset vs. Projekt-Modus:</strong> Standardmäßig löscht die Station alle Werke vom Vortag automatisch beim Tageswechsel (DSGVO/KDG-konform). Für Projektwochen lässt sich der <em>7-Tage-Projektmodus</em> aktivieren.</li>
                 <li><strong>📥 Portfolio-Export:</strong> Über <strong>„Als ZIP herunterladen“</strong> sichern Fachkräfte alle Werke des Tages mit einem Klick lokal auf dem Tablet (ohne Cloud).</li>
@@ -1376,6 +1392,272 @@ def generate_kita_einrichtung_html(is_public_docs=False):
                 <li>☐ Kurzer <strong>Offline-Test</strong>: Flugmodus kurz einschalten – alle 8 Apps öffnen sich ohne WLAN.</li>
                 <li>☐ <strong>Geführter Zugriff</strong> (iPad) bzw. <strong>App-Anheften</strong> (Android) einmal getestet.</li>
             </ul>
+        </article>
+    </main>
+
+</body>
+</html>
+"""
+    return html
+
+
+def generate_fachkraefte_kompakt_html(is_public_docs=False):
+    header = get_nav_header("fachkraefte", is_public_docs)
+
+    html = f"""<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedienStation – Kompakt-Leitfaden für Fachkräfte</title>
+    <style>
+{SHARED_CSS}
+        .compact-grid {{
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.75rem;
+            margin: 0.9rem 0 1.1rem 0;
+        }}
+        .app-mini {{
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            padding: 0.65rem 0.85rem;
+            font-size: 0.88rem;
+            line-height: 1.4;
+        }}
+        .app-mini strong {{
+            color: #f8fafc;
+            display: block;
+            margin-bottom: 0.15rem;
+            font-size: 0.94rem;
+        }}
+        .info-strip {{
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 0.75rem;
+            margin: 0.9rem 0;
+        }}
+        .info-pill {{
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            border-radius: 0.75rem;
+            padding: 0.65rem 0.85rem;
+            font-size: 0.86rem;
+        }}
+        .info-pill strong {{
+            color: #34d399;
+            display: block;
+            margin-bottom: 0.15rem;
+        }}
+        .step-grid {{
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.9rem;
+            margin: 0.8rem 0 1rem 0;
+        }}
+        .step-box {{
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid var(--border);
+            border-radius: 0.8rem;
+            padding: 0.9rem 1rem;
+            font-size: 0.88rem;
+        }}
+        .step-box h3 {{
+            margin: 0 0 0.4rem 0;
+            color: #fbbf24;
+            font-size: 1rem;
+        }}
+        .step-box ol, .step-box ul {{
+            padding-left: 1.15rem;
+            margin: 0;
+        }}
+        .step-box li {{
+            margin-bottom: 0.25rem;
+        }}
+        .checklist {{
+            list-style: none;
+            padding-left: 0;
+            margin: 0.5rem 0 0 0;
+            font-size: 0.88rem;
+        }}
+        .checklist li {{
+            padding: 0.3rem 0;
+            border-bottom: 1px dashed rgba(148, 163, 184, 0.25);
+        }}
+        .page-break {{
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 2px dashed var(--border);
+        }}
+        @media (max-width: 720px) {{
+            .compact-grid, .step-grid {{
+                grid-template-columns: 1fr;
+            }}
+        }}
+        @media print {{
+            @page {{ size: A4; margin: 11mm 12mm; }}
+            body {{ font-size: 8.8pt !important; line-height: 1.38 !important; }}
+            h1 {{ font-size: 16pt !important; padding-bottom: 0.35rem !important; margin-bottom: 0.25rem !important; }}
+            h2 {{ font-size: 11.5pt !important; margin: 0.75rem 0 0.35rem 0 !important; }}
+            .doc-subtitle {{ font-size: 9.5pt !important; margin-bottom: 0.5rem !important; }}
+            .doc-meta {{ padding: 0.45rem 0.7rem !important; margin-bottom: 0.6rem !important; font-size: 8.2pt !important; }}
+            .callout {{ padding: 0.5rem 0.75rem !important; margin: 0.55rem 0 !important; }}
+            .app-mini, .step-box, .info-pill {{
+                background: #f8fafc !important;
+                border: 1px solid #cbd5e1 !important;
+                color: #0f172a !important;
+                break-inside: avoid;
+                padding: 0.45rem 0.65rem !important;
+            }}
+            .app-mini strong, .step-box h3, .info-pill strong {{ color: #0f172a !important; }}
+            .page-break {{
+                page-break-before: always;
+                break-before: page;
+                border-top: none !important;
+                margin-top: 0 !important;
+                padding-top: 0 !important;
+            }}
+        }}
+    </style>
+</head>
+<body>
+
+{header}
+
+    <main class="container">
+        <article class="doc-card">
+            <h1>MedienStation – Kompakt-Leitfaden für Fachkräfte</h1>
+            <div class="doc-subtitle">Alle Infos, Apps, Datenschutz-Funktionen &amp; Einrichtung auf 2 Seiten zum Weitergeben</div>
+
+            <div class="doc-meta">
+                <div><strong>Version:</strong> MedienStation v{VERSION} (Build {BUILD}, {DATE_STR})</div>
+                <div><strong>Zielgruppe:</strong> Kita, Vorschule &amp; Grundschule (4–10 Jahre)</div>
+                <div><strong>Datenschutz:</strong> 100 % lokal &amp; offline, keine Cloud, keine Konten (KDG / DSGVO)</div>
+                <div><strong>Fachkraft-PIN (Standard):</strong> <code>1234</code> (bitte direkt ändern)</div>
+            </div>
+
+            <div class="info-strip">
+                <div class="info-pill">
+                    <strong>🎯 Aktive Medienbildung</strong>
+                    Kinder gestalten selbst (Musik, Film, Comic, Pixel), statt passiv zu konsumieren – ohne Punkte, Werbung oder Zeitdruck.
+                </div>
+                <div class="info-pill">
+                    <strong>🔒 100 % Offline &amp; Sicher</strong>
+                    Alle Fotos, Filme und KI-Freistellungen bleiben auf dem Tablet. Automatischer Tages-Reset löscht Werke am Folgetag.
+                </div>
+                <div class="info-pill">
+                    <strong>🌍 5 Sprachen &amp; Vorlesen</strong>
+                    Live umschaltbar (DE, EN, UK, TR, AR) inkl. Sprachausgabe (<code>🔊</code>) – ideal für Leseanfänger &amp; mehrsprachige Gruppen.
+                </div>
+            </div>
+
+            <h2>1. Die 8 Kreativ-Apps auf einen Blick</h2>
+            <div class="compact-grid">
+                <div class="app-mini">
+                    <strong>🎹 Musik Labor</strong>
+                    Töne, Beats &amp; eigene Geräusche aufnehmen und kreativ kombinieren. Fördert Rhythmusgefühl &amp; Hörwahrnehmung.
+                </div>
+                <div class="app-mini">
+                    <strong>🎙️ Mikro Check</strong>
+                    Stimme aufnehmen, mit Effekten verfremden &amp; als Wellenform sehen. Ideal für Sprachförderung &amp; kleine Hörspiele.
+                </div>
+                <div class="app-mini">
+                    <strong>📹 Video Loop</strong>
+                    Kurze 2-Sekunden-Bewegungsschleifen drehen und als Fotostreifen sichern. Macht Bewegung &amp; Mimik erforschbar.
+                </div>
+                <div class="app-mini">
+                    <strong>✨ Zauber Selfie</strong>
+                    Lokale KI ersetzt den Hintergrund (ohne grüne Wand) durch Fantasiewelten oder eigene Kita-Fotos. 1-Klick-Portfoliobogen.
+                </div>
+                <div class="app-mini">
+                    <strong>👾 Pixel Art</strong>
+                    16×16-Rasterbilder malen mit Rückgängig-Funktion &amp; Druckbogen. Stärkt räumliches Denken, Muster &amp; Feinmotorik.
+                </div>
+                <div class="app-mini">
+                    <strong>📰 Nachrichten Studio</strong>
+                    Rollenspiel als TV-Reporter mit eigener Schlagzeile (Bauchbinde). Fördert freies Sprechen &amp; Selbstbewusstsein.
+                </div>
+                <div class="app-mini">
+                    <strong>🎬 Trickfilm Studio</strong>
+                    Stop-Motion-Filme mit Geisterbild (Onion-Skinning), Tempo-Regler (🐢/🐇), Vertonung &amp; Daumenkino-Druckbogen.
+                </div>
+                <div class="app-mini">
+                    <strong>📸 Comic Story</strong>
+                    Mehrteilige Bildergeschichten mit Sprechblasen fotografieren, erzählen, in der Galerie sichern und ausdrucken.
+                </div>
+            </div>
+
+            <div class="callout">
+                <div class="callout-title">💡 Praxis-Tipps für das Freispiel</div>
+                <p style="margin-bottom: 0;"><strong>🎲 Missions-Würfel:</strong> Auf der Startseite würfeln Kinder spielerisch kreative Aufträge (mit <code>🔊</code> vorlesbar). <strong>🎨 Galerie:</strong> Alle gespeicherten Werke eines Tages lassen sich gemeinsam anschauen, drucken oder als ZIP sichern. <strong>🖨️ Entdecker-Karten:</strong> Unter <code>💡 INFO</code> finden Sie 12 druckfertige Impulskarten zum Laminieren.</p>
+            </div>
+
+            <div class="page-break"></div>
+
+            <h2>2. Einrichtung als App (PWA) &amp; Kindersicherer Kiosk-Schutz</h2>
+            <div class="step-grid">
+                <div class="step-box">
+                    <h3>🍎 iPad (Safari + Geführter Zugriff)</h3>
+                    <ol>
+                        <li>URL in <strong>Safari</strong> öffnen &rarr; <strong>Teilen</strong>-Symbol &rarr; <strong>„Zum Home-Bildschirm“</strong>.</li>
+                        <li>App über das neue Icon starten und abwarten, bis der Offline-Cache <strong>100 %</strong> meldet.</li>
+                        <li><strong>Kiosk-Schutz (einmalig):</strong> <em>Einstellungen &rarr; Bedienungshilfen &rarr; Geführter Zugriff</em> aktivieren + Code festlegen.</li>
+                        <li><strong>Im Alltag:</strong> In der App <strong>3× Seitentaste/Home-Taste</strong> drücken &rarr; <em>Starten</em>. Kinder können die App nicht verlassen.</li>
+                    </ol>
+                </div>
+                <div class="step-box">
+                    <h3>🤖 Android-Tablet (Chrome + App anheften)</h3>
+                    <ol>
+                        <li>URL in <strong>Google Chrome</strong> öffnen &rarr; Menü <strong>(⋮)</strong> &rarr; <strong>„App installieren“</strong>.</li>
+                        <li>App über das Startbildschirm-Icon öffnen und warten, bis der Offline-Cache bei <strong>100 %</strong> ist.</li>
+                        <li><strong>Kiosk-Schutz (einmalig):</strong> <em>Einstellungen &rarr; Sicherheit &rarr; App-Anheften</em> + Entsperr-PIN einschalten.</li>
+                        <li><strong>Im Alltag:</strong> App-Übersicht &rarr; MedienStation-Icon &rarr; <strong>„Anheften“</strong>. <em>Samsung-Tipp:</em> „Für Pop-up-Ansicht wischen“ deaktivieren.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <h2>3. Fachkraft-Menü &amp; Schutzfunktionen (⚙️ Einstellungen)</h2>
+            <p>Tippen Sie auf der Startseite oben rechts auf <strong>⚙️ EINSTELLUNGEN</strong> (Standard-PIN: <code>1234</code> – bitte beim ersten Start unter <em>„🔐 PIN ändern“</em> auf eine eigene Kita-PIN ändern):</p>
+            <div class="compact-grid">
+                <div class="app-mini">
+                    <strong>📷 Kamera-Datenschutz (1-Klick)</strong>
+                    <em>„Kamera pausieren“</em> sperrt sofort alle 5 Kamera-Apps für Kinder ohne Fotoeinwilligung. Musik, Mikro &amp; Pixel Art bleiben frei nutzbar.
+                </div>
+                <div class="app-mini">
+                    <strong>🎙️ Mikrofon-Datenschutz (1-Klick)</strong>
+                    <em>„Mikrofon pausieren“</em> deaktiviert Tonaufnahmen in Mikro Check, Musik Labor &amp; Trickfilm-Vertonung bei strengen Audio-Auflagen.
+                </div>
+                <div class="app-mini">
+                    <strong>🔊 Lautstärke &amp; Mittagsruhe</strong>
+                    Zentrale Steuerung: <em>Normal (100 %)</em>, <em>Flüstern (35 %)</em> oder <em>Stumm (0 %)</em> für alle Apps, Sounds und Sprachausgabe.
+                </div>
+                <div class="app-mini">
+                    <strong>🛡️ Speicher-Modus &amp; ZIP-Export</strong>
+                    Standard: automatischer <strong>Tages-Reset</strong> am Folgetag. Optional <em>7-Tage-Projektmodus</em> &amp; lokaler <strong>ZIP-Download</strong> aller Werke.
+                </div>
+                <div class="app-mini">
+                    <strong>🏫 Kita-Name &amp; 🏡 Eigene Hintergründe</strong>
+                    Einrichtungsname für A4-Portfoliobögen hinterlegen und bis zu 3 eigene Kita-Fotos (z. B. Garten, Gruppenraum) für Zauber Selfie laden.
+                </div>
+                <div class="app-mini">
+                    <strong>🌍 Sprache &amp; 🩺 Hardware-Diagnose</strong>
+                    5 Sprachen (DE, EN, UK, TR, AR) direkt über die Flagge umschaltbar. Diagnose prüft Kamera, Mikrofon, Speicher &amp; Offline-Status.
+                </div>
+            </div>
+
+            <h2>4. 2-Minuten-Checkliste vor dem ersten Kinder-Einsatz</h2>
+            <ul class="checklist">
+                <li>☐ <strong>App über Startbildschirm-Icon geöffnet</strong> und gewartet, bis das Offline-Caching bei <strong>100 %</strong> abgeschlossen ist.</li>
+                <li>☐ Im Fachkraft-Menü (<code>⚙️</code>) die <strong>Standard-PIN <code>1234</code> geändert</strong> und bei Bedarf Kita-Name &amp; Hintergründe eingetragen.</li>
+                <li>☐ Einmal kurz <em>Zauber Selfie</em> &amp; <em>Mikro Check</em> gestartet und die <strong>Kamera-/Mikrofon-Berechtigung</strong> dauerhaft erlaubt.</li>
+                <li>☐ Kurzer <strong>Offline-Test</strong> (Flugmodus ein): Alle 8 Apps öffnen sich ohne WLAN.</li>
+                <li>☐ <strong>WLAN-/Fotodrucker</strong> getestet (Tipp: festes Papier ab 160 g/m² für Daumenkinos) &amp; <strong>Kiosk-Schutz</strong> (Geführter Zugriff / App-Anheften) aktiviert.</li>
+            </ul>
+
+            <p style="margin-top: 0.9rem; font-size: 0.82rem; color: var(--text-muted);">
+                <strong>Weitere Unterlagen im Dokumentations-Portal (<code>💡 INFO</code>):</strong> Vollständige IT- &amp; Datenschutz-Freigabe (KDG/DSGVO/EU AI Act), Eltern-Aushang (1 Seite PDF) sowie pädagogisches Gesamtkonzept. Anbieter: AV-Medienzentrale Bistum Augsburg.
+            </p>
         </article>
     </main>
 
@@ -1594,6 +1876,15 @@ def update_html_files():
         f.write(root_kita)
     with open(os.path.join(PUBLIC_DOCS_DIR, "kita_einrichtung.html"), "w", encoding="utf-8") as f:
         f.write(pub_kita)
+
+    # 2b2. Kompakt-Leitfaden für Fachkräfte (2 Seiten DIN-A4 PDF zum Weitergeben)
+    root_fach = generate_fachkraefte_kompakt_html(is_public_docs=False)
+    pub_fach = generate_fachkraefte_kompakt_html(is_public_docs=True)
+
+    with open(os.path.join(BASE_DIR, "fachkraefte_kompakt.html"), "w", encoding="utf-8") as f:
+        f.write(root_fach)
+    with open(os.path.join(PUBLIC_DOCS_DIR, "fachkraefte_kompakt.html"), "w", encoding="utf-8") as f:
+        f.write(pub_fach)
 
     # 2c. Eltern-Aushang (1 Seite DIN-A4 PDF)
     root_eltern = generate_eltern_aushang_html(is_public_docs=False)
